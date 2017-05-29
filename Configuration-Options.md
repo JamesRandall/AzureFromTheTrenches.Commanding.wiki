@@ -1,4 +1,4 @@
-The _UseCommanding()_ method can be supplied an optional Options object to further configure the commanding system. For example:
+From v2.0.0 onwards the _UseCommanding()_ method can be supplied an optional Options object to further configure the commanding system. For example:
 
     var options = new Options() { CommandActorContainerRegistration = type => services.AddTransient(type, type) };
     resolver.UseCommanding(options);
