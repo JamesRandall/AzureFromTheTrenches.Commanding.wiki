@@ -1,3 +1,5 @@
+_Applies to v1.1.2 and higher. See revision history for documentation for prior versions._
+
 To understand this it's best to look at the [client sample](https://github.com/JamesRandall/AccidentalFish.Commanding/tree/master/Samples/HttpCommanding.Client) and the [server sample](https://github.com/JamesRandall/AccidentalFish.Commanding/tree/master/Samples/HttpCommanding.Web) however I'll cover getting started with this here. First you'll need to add the NuGet package:
 
     Install-Package AccidentalFish.Commanding.Http
