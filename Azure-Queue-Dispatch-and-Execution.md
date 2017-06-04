@@ -11,7 +11,7 @@ To get started you'll need to install a couple of NuGet packages in both the dis
 
 And then install the queue based commanding system:
 
-    resolver.UseCommandQueues().UseAzureStorageCommanding();
+    resolver.UseQueues().UseAzureStorageCommanding();
 
 On the dispatch side registering (our REST API) a command is a little more complicated with a queue as you need to supply the Azure Storage Queue dispatcher as a custom dispatcher:
 
@@ -25,7 +25,7 @@ You'll note in the above I don't specify a result type. Queue dispatch is curren
 On the queue processing side (our Web Job) again you need to install the queue based commanding system and register our command with it's actor.
 
     ICommandRegistry registry = resolver.UseCommanding(type => resolver.Register(type, type));
-    resolver.UseCommandQueues().UseAzureStorageCommanding();
+    resolver.UseQueues().UseAzureStorageCommanding();
     registry.Register<AddCommand, AddCommandActor>();
 
 Although you could write code to pull items from the queue and execute them much as we did with HTTP Helper systems are provided that will watch a queue (with a backoff algorithm) and dispatch the items that appear for execution. You configure them as below:
