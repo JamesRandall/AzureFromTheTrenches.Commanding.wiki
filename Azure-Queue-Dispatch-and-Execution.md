@@ -1,3 +1,5 @@
+_Applies to v2.0.0 and higher. See revision history for documentation for prior versions._
+
 A [sample is available](https://github.com/JamesRandall/AccidentalFish.Commanding/tree/master/Samples/AzureStorageQueueCommanding) that illustrates this however I'll also cover the important points below. I'm going to assume a couple of things in the below:
 
 1. You have a queue of type CloudQueue called myQueue:
