@@ -1,21 +1,20 @@
 _Applies to v1.1.2 and higher. See revision history for documentation for prior versions._
 
-To understand this it's best to look at the [client sample](https://github.com/JamesRandall/AccidentalFish.Commanding/tree/master/Samples/HttpCommanding.Client) and the [server sample](https://github.com/JamesRandall/AccidentalFish.Commanding/tree/master/Samples/HttpCommanding.Web) however I'll cover getting started with this here. First you'll need to add the NuGet package:
+To understand this it's best to look at the [client sample](https://github.com/JamesRandall/AzureFromTheTrenches.Commanding/tree/master/Samples/HttpCommanding.Client) and the [server sample](https://github.com/JamesRandall/AzureFromTheTrenches.Commanding/tree/master/Samples/HttpCommanding.Web) however I'll cover getting started with this here. First you'll need to add the NuGet package:
 
-    Install-Package AccidentalFish.Commanding.Http
+    Install-Package AzureFromTheTrenches.Commanding.Http
 
 Registration of a command is, optionally, slightly different if you want to use HTTP as you don't need to register an actor and you'll also need to install the HTTP handlers:
 
     resolver.UseHttpCommanding();
-    resolver.BuildServiceProvider(); // only required if you are using a IoC container that requires a build step
     IHttpCommandDispatcherFactory httpCommandDispatcherFactory = resolver.Resolve<IHttpCommandDispatcherFactory>();
-    registry.Register<AddCommand>(() => httpCommandDispatcherFactory.Create(uri, HttpMethod.Put));
+    registry.Register<AddCommand, MathResult>(() => httpCommandDispatcherFactory.Create(uri, HttpMethod.Put));
 
 There's nothing stopping you registering an actor too - but it won't do anything as the provided dispatcher will simply not execute actors locally (though it is possible to write a dispatcher that does execute locally and dispatch remotely). Note also above that you can specify both URI and HTTP verb for the command.
 
 Dispatching the command is exactly the same as for in process immediate execution (other than that it will take a little longer):
 
-    MathResult mathResult = await commandDispatcher.DispatchAsync<AddCommand, MathResult>(new AddCommand { FirstNumber = 5, SecondNumber = 6});
+    MathResult mathResult = await commandDispatcher.DispatchAsync(new AddCommand { FirstNumber = 5, SecondNumber = 6});
     Console.WriteLine(mathResult.Value);
 
 Hopefully the above illustrates how you can change how commands are executed without changing your code, instead like with an IoC container, just the configuration.
@@ -46,10 +45,14 @@ There's nothing special about the configuration on the server side. In fact it l
     {
         // Add framework services.
         services.AddMvc();
-        MicrosoftNetStandardDependencyResolver resolver = new MicrosoftNetStandardDependencyResolver(services);
-        resolver.UseCommanding(type => resolver.Register(type, type))
+        ICommandingDependencyResolver commandingDependencyResolver = new CommandingDependencyResolver(
+            (type, instance) => serviceCollection.AddSingleton(type, instance),
+            (type, impl) => serviceCollection.AddTransient(type, impl),
+            type => serviceProvider.GetService(type)
+        );
+        commandingDependencyResolver
+            .UseCommanding()
             .Register<UpdatePersonalDetailsCommand, UpdatePersonalDetailsCommandActor>();
-        resolver.BuildServiceProvider();
     }
 
 By default the built in serializer use JSON however you can supply an alternative serializer by implementing the IHttpCommandSerializer interface and registering it when you install HTTP commanding, for example:
