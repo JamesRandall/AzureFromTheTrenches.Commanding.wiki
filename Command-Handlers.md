@@ -1,4 +1,4 @@
-A command handler contains the execution logic for it's associated type of command. Multiple handlers can be associated with a type of command and these can be arranged to run in a specific execution order - the execution of this set of handlers is referred to as the execution pipeline and is covered in the [next section](https://github.com/JamesRandall/AzureFromTheTrenches.Commanding/wiki/Command-Execution-Pipeline).
+A command handler contains the execution logic for it's associated type of command. Multiple handlers can be associated with a type of command and these can be arranged to run in a specific execution order - the execution of this set of handlers is referred to as the execution pipeline.
 
 Command handlers are classes that implement one of the following interfaces each of which requires a single variant of _ExecuteAsync_ to be implemented:
 
@@ -88,3 +88,28 @@ Similar to the above but also has access to a cancellation token.
         }
     }
 
+### IPipelineAwareCommandHandler&lt;in TCommand, TResult>
+
+A pipeline aware command handler returns an annotated result that states whether or not the pipeline should continue executing. This enables a handler to prevent subsequent handlers from running (for example in the event of a terminal error).
+
+    class MyCommandHandler : IPipelineAwareCommandHandler<MyCommand, int>
+    {
+        public Task<PipelineAwareCommandHandlerResult<int>> ExecuteAsync(PipelineCommand command, bool previousResult)
+        {
+            Console.WriteLine("Pipeline command actor with cancellation token");
+            // The below will stop execution of the pipeline due to the true passed to the constructor
+            return Task.FromResult(new PipelineAwareCommandHandlerResult<bool>(true, 25));
+        }
+    }
+
+The example above will stop the pipeline as true is supplied as the first parameter to the constructor of the _PipelineAwareCommandHandlerResult_ class, the second parameter is the result for the command. The example below will continue executing handlers:
+
+    class MyCommandHandler : IPipelineAwareCommandHandler<MyCommand, int>
+    {
+        public Task<PipelineAwareCommandHandlerResult<int>> ExecuteAsync(PipelineCommand command, bool previousResult)
+        {
+            Console.WriteLine("Pipeline command actor with cancellation token");
+            // The below will continue execution of the pipeline due to the true passed to the constructor
+            return Task.FromResult(new PipelineAwareCommandHandlerResult<bool>(false, 25));
+        }
+    }
