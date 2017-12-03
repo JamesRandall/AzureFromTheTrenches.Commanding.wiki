@@ -1,4 +1,4 @@
-_Applies to v2.0.0 and higher. See revision history for documentation for prior versions._
+_Applies to v5.0.0 and higher. See revision history for documentation for prior versions._
 
 A [sample is available](https://github.com/JamesRandall/AzureFromTheTrenches.Commanding/tree/master/Samples/AzureStorageQueueCommanding) that illustrates this however I'll also cover the important points below. I'm going to assume a couple of things in the below:
 
