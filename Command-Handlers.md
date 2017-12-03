@@ -113,3 +113,17 @@ The example above will stop the pipeline as true is supplied as the first parame
             return Task.FromResult(new PipelineAwareCommandHandlerResult<bool>(false, 25));
         }
     }
+
+### ICancellablePipelineAwareCommandHandler&lt;in TCommand, TResult>
+
+This operates the same as the previous interface but implementations are also supplied a cancellation token:
+
+    class MyCommandHandler : ICancellablePipelineAwareCommandHandler<MyCommand, int>
+    {
+        public Task<PipelineAwareCommandHandlerResult<int>> ExecuteAsync(PipelineCommand command, bool previousResult, CancellationToken token)
+        {
+            Console.WriteLine("Pipeline command actor with cancellation token");
+            // The below will continue execution of the pipeline due to the true passed to the constructor
+            return Task.FromResult(new PipelineAwareCommandHandlerResult<bool>(false, 25));
+        }
+    }
