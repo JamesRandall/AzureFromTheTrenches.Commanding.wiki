@@ -1,6 +1,6 @@
 _Applies to v2.0.0 and higher. See revision history for documentation for prior versions._
 
-A [sample is available](https://github.com/JamesRandall/AccidentalFish.Commanding/tree/master/Samples/AzureStorageQueueCommanding) that illustrates this however I'll also cover the important points below. I'm going to assume a couple of things in the below:
+A [sample is available](https://github.com/JamesRandall/AzureFromTheTrenches.Commanding/tree/master/Samples/AzureStorageQueueCommanding) that illustrates this however I'll also cover the important points below. I'm going to assume a couple of things in the below:
 
 1. You have a queue of type CloudQueue called myQueue:
     CloudQueue myQueue = .... queue from CloudQueueClient ....;
@@ -8,8 +8,8 @@ A [sample is available](https://github.com/JamesRandall/AccidentalFish.Commandin
 
 To get started you'll need to install a couple of NuGet packages in both the dispatch and process halves (so in our example in the REST API and the Web Job):
 
-    Install-Package AccidentalFish.Commanding.Queue
-    Install-Package AccidentalFish.Commanding.AzureStorage
+    Install-Package AzureFromTheTrenches.Commanding.Queue
+    Install-Package AzureFromTheTrenches.Commanding.AzureStorage
 
 And then install the queue based commanding system:
 
