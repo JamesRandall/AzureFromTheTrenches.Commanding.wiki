@@ -32,6 +32,8 @@ The order numbers do not nbeed to be sequential but if two command handlers have
 
 An additional parameter is available during handler registration that primarily exists to enable custom command dispatch operations such as via HTTP. That is described in the section on [Custom Dispatchers](https://github.com/JamesRandall/AzureFromTheTrenches.Commanding/wiki/Custom-Command-Dispatchers).
 
+Command handlers are constructed using the IoC container and so support all the construction and injection techniques supported by that container.
+
 ## Examples of Command Handlers
 
 Examples for each interface are shown below.
